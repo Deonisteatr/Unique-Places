@@ -32,35 +32,35 @@
     <article class="container ">
       <section class="main__cards">
 
-        @for (Card of cards; track Card.id) {
-          <article class="card" [class.card_isPublished]="Card.isPublished">
+        @for (card of cards; track card.id) {
+          <article class="card" [class.card_isPublished]="card.isPublished">
             <picture class="card__photo">
-              <img [src]="Card.imageUrl" alt="photo" width="385" height="212">
+              <img [src]="card.imageUrl" alt="photo">
             </picture>
             <section class="card__info">
-              <h3 class="card__title">{{ Card.name }}</h3>
-              <h4 class="card__category">{{ Card.category }}</h4>
-              <span class="card__location">{{ Card.city }} {{ Card.country }}</span>
+              <h3 class="card__title">{{ card.name }}</h3>
+              <h4 class="card__category">{{ card.category }}</h4>
+              <span class="card__location">{{ card.city }} {{ card.country }}</span>
               <article class="card__ratings">
                 <section class="card__rating">
                   <img src="images/icons/Star 1.svg" alt="star">
-                  <span>{{ Card.rating }}</span>
+                  <span>{{ card.rating }}</span>
                 </section>
-                <span class="card__price">{{ Card.priceLevel }}</span>
+                <span class="card__price">{{ card.priceLevel }}</span>
               </article>
               <article class="card__tags">
-                @for (Tag of Card.tags; track Tag.tagId) {
-                  <span class="card__tag">{{ Tag.tag }}</span>
+                @for (tag of card.tags; track tag.tagId) {
+                  <span class="card__tag">{{ tag.tag }}</span>
                 }
               </article>
-              @if (Card.isPublished) {
-                <p class="card__description">{{ Card.shortDescription }}</p>
+              @if (card.isPublished) {
+                <p class="card__description">{{ card.shortDescription }}</p>
               } @else {
-                <p class="card__description_open">{{ Card.description }}</p>
+                <p class="card__description_open">{{ card.description }}</p>
               }
 
-              <button class="card__btn" (click)="toggleConditionCard(Card.id)">
-                @if (Card.isPublished) {
+              <button class="card__btn" (click)="toggleConditionCard(card.id)">
+                @if (card.isPublished) {
                   <span>Подробнее</span>
                 } @else {
                   <span>Скрыть</span>

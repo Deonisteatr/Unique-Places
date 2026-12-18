@@ -11,6 +11,7 @@
 }
 
 .main {
+  min-height: calc(100vh - 205px);
   margin-bottom: 30px;
 
   &__upp {
@@ -72,8 +73,11 @@
   background: #FFFFFF;
 
   &__photo img {
+    width: 385px;
+    height: 212px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
+    object-fit: cover;
   }
 
   &__info {
@@ -127,6 +131,7 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 12px;
+    flex-wrap: wrap;
   }
 
   &__tag {
@@ -231,6 +236,7 @@
       font-size: 18px;
       max-width: 300px;
     }
+
     &__cards {
       grid-template-columns: repeat(1, 1fr);
       max-width: 384px;
@@ -242,6 +248,7 @@
   .main {
     &__upp_title {
       max-width: 300px;
+      color: #2238c2;
     }
 
     &__upp_description {
@@ -261,15 +268,12 @@
     &__photo img {
       width: 100%;
     }
-
-    &__tags {
-      flex-wrap: wrap;
-    }
   }
 }
 
 @media screen and (max-width: 400px) {
   .main {
+    height: calc(100vh - 250px);
     &__upp {
       max-width: 100%;
     }

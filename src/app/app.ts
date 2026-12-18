@@ -169,7 +169,7 @@ export class App {
     }
   ];
 
-  toggleConditionCard(id: number) {
+  toggleConditionCard(id: number): void {
     const card = this.cards.find(c => c.id === id);
     if (card) {
       card.isPublished = !card.isPublished;
