@@ -1,0 +1,91 @@
+<header class="header">
+  <section class="container header__container">
+    <picture class="logo">
+      <img src="images/png/logo.png" alt="logo">
+    </picture>
+    <nav class="header__nav"></nav>
+    <article class="header__right-part"></article>
+  </section>
+</header>
+
+<main class="main">
+  <section class="main__upp">
+    <article class="container">
+      <section class="main__upp_info">
+        <h1 class="main__upp_title">
+          Места, которые стоит увидеть хотя бы раз в жизни
+        </h1>
+        <picture class="main__upp_line-star">
+          <img src="images/icons/line.svg" alt="line">
+          <img src="images/icons/Star.svg" alt="star">
+        </picture>
+        <p class="main__upp_description">
+          Необычные рестораны, отели, развлечения и другие уникальные места со всего мира
+        </p>
+        <picture class="main__upp_stamp">
+          <img src="images/png/stamp.png" alt="stamp">
+        </picture>
+      </section>
+    </article>
+  </section>
+  <section class="main__hero">
+    <article class="container ">
+      <section class="main__cards">
+
+        @for (Card of cards; track Card.id) {
+          <article class="card" [class.card_isPublished]="Card.isPublished">
+            <picture class="card__photo">
+              <img [src]="Card.imageUrl" alt="photo" width="385" height="212">
+            </picture>
+            <section class="card__info">
+              <h3 class="card__title">{{ Card.name }}</h3>
+              <h4 class="card__category">{{ Card.category }}</h4>
+              <span class="card__location">{{ Card.city }} {{ Card.country }}</span>
+              <article class="card__ratings">
+                <section class="card__rating">
+                  <img src="images/icons/Star 1.svg" alt="star">
+                  <span>{{ Card.rating }}</span>
+                </section>
+                <span class="card__price">{{ Card.priceLevel }}</span>
+              </article>
+              <article class="card__tags">
+                @for (Tag of Card.tags; track Tag.tagId) {
+                  <span class="card__tag">{{ Tag.tag }}</span>
+                }
+              </article>
+              @if (Card.isPublished) {
+                <p class="card__description">{{ Card.shortDescription }}</p>
+              } @else {
+                <p class="card__description_open">{{ Card.description }}</p>
+              }
+
+              <button class="card__btn" (click)="toggleConditionCard(Card.id)">
+                @if (Card.isPublished) {
+                  <span>Подробнее</span>
+                } @else {
+                  <span>Скрыть</span>
+                }
+              </button>
+            </section>
+          </article>
+        }
+
+      </section>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <section class="container footer__content">
+      <article class="footer__info">
+        <picture class="logo">
+          <img src="images/png/logo.png" alt="logo">
+        </picture>
+        <span>© 2026 unique.places </span>
+      </article>
+      <article class="footer__links">
+        <a href="#">Pinterest</a>
+        <a href="#">Telegram</a>
+      </article>
+  </section>
+</footer>
