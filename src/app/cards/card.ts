@@ -10,7 +10,9 @@ export type Card = {
   rating: number;
   priceLevel: string;
   tags?: Tag[];
+  "badge": string | null,
   shortDescription: string;
   description: string;
   isPublished: boolean;
+  favorites: boolean;
 }

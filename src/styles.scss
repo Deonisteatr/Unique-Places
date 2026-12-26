@@ -4,6 +4,14 @@
   box-sizing: border-box;
 }
 
+:root {
+  --gray-color: #404141;
+  --white-color: #FFFFFF;
+  --badge-color: #E8D8B8;
+  --dark-color: #222727;
+  --background-active-color: #E8D8B8;
+}
+
 @font-face {
   font-family: OnestRegular;
   src: url("../public/fonts/Onest-Regular.ttf");
@@ -17,6 +25,11 @@
 @font-face {
   font-family: OnestSemiBold;
   src: url("../public/fonts/Onest-SemiBold.ttf");
+}
+
+@font-face {
+  font-family: OnestLight;
+  src: url("../public/fonts/Onest-Light.ttf");
 }
 
 @font-face {

@@ -1,0 +1,45 @@
+<article class="place-card" [class.place-card_isPublished]="card().isPublished">
+  @if (card().badge) {
+    <span class="place-card__badge">{{ card().badge }}</span>
+  }
+  <button class="place-card__heart-btn" type="button" (click)="addedFavorites($event)"
+  [ngClass]="[
+  'place-card__heart-btn',
+  (card().favorites ? 'place-card__heart-btn_favorites' : ''),
+  ]">
+    <img src="images/icons/heart.svg" alt="heart">
+  </button>
+  <picture class="place-card__photo">
+    <img [src]="card().imageUrl" alt="photo">
+  </picture>
+  <section class="place-card__info">
+    <h3 class="place-card__title">{{ card().name }}</h3>
+    <h4 class="place-card__category">{{ card().category }}</h4>
+    <span class="place-card__location">{{ card().city }} {{ card().country }}</span>
+    <article class="place-card__ratings">
+      <section class="place-card__rating">
+        <img src="images/icons/Star 1.svg" alt="star">
+        <span>{{ card().rating }}</span>
+      </section>
+      <span class="place-card__price">{{ card().priceLevel }}</span>
+    </article>
+    <article class="place-card__tags">
+      @for (tag of card().tags; track tag.tagId) {
+        <span class="place-card__tag">{{ tag.tag }}</span>
+      }
+    </article>
+    @if (card().isPublished) {
+      <p class="place-card__description">{{ card().shortDescription }}</p>
+    } @else {
+      <p class="place-card__description_open">{{ card().description }}</p>
+    }
+
+    <button class="place-card__btn" (click)="toggle()">
+      @if (card().isPublished) {
+        <span>Подробнее</span>
+      } @else {
+        <span>Скрыть</span>
+      }
+    </button>
+  </section>
+</article>
