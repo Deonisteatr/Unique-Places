@@ -2,7 +2,9 @@
   @if (card().badge) {
     <span class="place-card__badge">{{ card().badge }}</span>
   }
-  <button class="place-card__heart-btn" type="button" (click)="addedFavorites($event)"
+  <button class="place-card__heart-btn" type="button"
+          (click)="addedFavorites($event)"
+          [appTooltip]="card().favorites ? 'Удалить из избранного' : 'Добавить в избранное'"
           [ngClass]="[
   'place-card__heart-btn',
   (card().favorites ? 'place-card__heart-btn_favorites' : '')
@@ -30,7 +32,8 @@
     </article>
     <p class="place-card__description">{{ card().shortDescription }}</p>
 
-    <button class="place-card__btn" (click)="toggle()">
+    <button class="place-card__btn"
+            appTooltip="Открыть" (click)="toggle()">
       <span>Подробнее</span>
     </button>
   </section>

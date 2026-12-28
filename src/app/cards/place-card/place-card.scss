@@ -1,6 +1,7 @@
 .place-card {
   position: relative;
-  max-width: 385px;
+  max-width: 384px;
+  height: 542px;
   border: 1px solid #E0E0E0;
   border-radius: 16px;
   background: var(--white-color);
@@ -123,6 +124,10 @@
     margin-bottom: 16px;
   }
 
+  &__description {
+    height: 86px;
+  }
+
   &__btn {
     background: transparent;
     border: none;
@@ -131,6 +136,15 @@
     line-height: 1.2;
     color: #794A0B;
     border-bottom: 1px solid #794A0B;
+    position: absolute;
+    bottom: 24px;
+    left: 16px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .place-card {
+    height: 575px;
   }
 }
 

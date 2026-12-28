@@ -3,9 +3,10 @@ import { Card } from '../card';
 import { NgClass } from '@angular/common';
 import { CardPriceLevelPipe } from '../card-price-level-pipe';
 import { CardCategoriesPipe } from '../card-categories-pipe';
+import { TooltipDirective } from '../../shared/ui/tooltip';
 
 @Component({
-  imports: [NgClass, CardPriceLevelPipe, CardCategoriesPipe],
+  imports: [NgClass, CardPriceLevelPipe, CardCategoriesPipe, TooltipDirective],
   selector: 'app-place-card',
   styleUrl: './place-card.scss',
   templateUrl: './place-card.html',

@@ -5,9 +5,10 @@ import { PlaceCard } from './cards/place-card/place-card';
 import { FavoritesPlaces } from './favorites-places';
 import { PlaceDetails } from './cards/place-details/place-details';
 import { CardCategoriesPipe } from './cards/card-categories-pipe';
+import { TooltipDirective } from './shared/ui/tooltip';
 
 @Component({
-  imports: [PlaceCard, PlaceDetails, CardCategoriesPipe],
+  imports: [PlaceCard, PlaceDetails, CardCategoriesPipe, TooltipDirective],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

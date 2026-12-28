@@ -1,41 +1,31 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { Category } from './category';
+
+type CategoryForm = 'singular' | 'plural';
 
 @Pipe({
   name: 'cardCategories',
+  standalone: true,
 })
 export class CardCategoriesPipe implements PipeTransform {
-  transform(categoryPlace: string): string {
-    let categoryName = categoryPlace;
+  private readonly map: Record<string, { singular: string; plural: string }> = {
+    all: { singular: '', plural: 'Все' },
+    hotel: { singular: 'Отель', plural: 'Отели' },
+    restaurant: { singular: 'Ресторан', plural: 'Рестораны' },
+    entertainment: { singular: 'Развлечения', plural: 'Развлечения' },
+    nature: { singular: 'Природа', plural: 'Природа' },
+    culture: { singular: 'Культура', plural: 'Культура' },
+    architecture: { singular: 'Архитектура', plural: 'Архитектура' },
+    spa: { singular: 'СПА и релакс', plural: 'СПА и релакс' },
+  };
 
-    switch (categoryPlace) {
-      // case 'all':
-      //   categoryName = 'Все';
-      //   break;
-      case 'hotel':
-        categoryName = 'Отель';
-        break;
-      case 'restaurant':
-        categoryName = 'Ресторан';
-        break;
-      case 'entertainment':
-        categoryName = 'Развлечения';
-        break;
-      case 'nature':
-        categoryName = 'Природа';
-        break;
-      case 'culture':
-        categoryName = 'Культура';
-        break;
-      case 'architecture':
-        categoryName = 'Архитектура';
-        break;
-      case 'spa':
-        categoryName = 'СПА и релакс';
-        break;
-        default:
-          return 'Все'
+  transform(
+    categoryPlace: string,
+    form: CategoryForm = 'singular'
+  ): string {
+    const entry = this.map[categoryPlace];
+    if (!entry) {
+      return categoryPlace;
     }
-    return categoryName;
+    return entry[form];
   }
 }

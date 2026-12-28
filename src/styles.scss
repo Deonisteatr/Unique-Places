@@ -51,6 +51,28 @@ button {
   margin: 0 auto;
 }
 
+.tooltip {
+  padding: 7.5px 10px;
+  border-radius: 4px;
+  border: none;
+  background-color: var(--gray-color);
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--white-color);
+  position: fixed;
+}
+
+.tooltip::after {
+  content: "";
+  right: 7px;
+  top: -10px;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: var(--gray-color);
+  transform: rotate(45deg);
+}
+
 @media screen and (max-width: 1250px){
   .container {
     max-width: 1000px;

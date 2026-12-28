@@ -1,5 +1,4 @@
 import {Tag} from './tag';
-import { CardPriceLevelPipe } from './card-price-level-pipe';
 
 export type CardPriceLevel = 1 | 2 | 3 | 4;
 

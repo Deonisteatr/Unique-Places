@@ -1,6 +1,7 @@
 <section class="place-details" [class.place-details_isPublished]="card().isPublished">
   <article class="place-details__container">
-    <button type="button" class="place-details__close" (click)="toggle()">
+    <button type="button" class="place-details__close"
+            appTooltip="Закрыть" (click)="toggle()">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M17 17L9 9M9 9L1 1M9 9L17 1M9 9L1 17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
               stroke="#404141" />
@@ -10,7 +11,9 @@
     @if (card().badge) {
       <span class="place-details__badge">{{ card().badge }}</span>
     }
-    <button class="place-details__heart-btn" type="button" (click)="addedFavorites($event)"
+    <button class="place-details__heart-btn" type="button"
+            [appTooltip]="card().favorites ? 'Удалить из избранного' : 'Добавить в избранное'"
+            (click)="addedFavorites($event)"
             [ngClass]="[
             'place-details__heart-btn',
             (card().favorites ? 'place-details__heart-btn_favorites' : ''),
