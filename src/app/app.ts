@@ -1,10 +1,13 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, input, signal } from '@angular/core';
 import { Card } from './cards/card';
 import { Category } from './cards/category';
 import { PlaceCard } from './cards/place-card/place-card';
+import { FavoritesPlaces } from './favorites-places';
+import { PlaceDetails } from './cards/place-details/place-details';
+import { CardCategoriesPipe } from './cards/card-categories-pipe';
 
 @Component({
-  imports: [PlaceCard],
+  imports: [PlaceCard, PlaceDetails, CardCategoriesPipe],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -14,56 +17,56 @@ export class App {
     {
       id: 1,
       name: null,
-      alias: 'Все',
+      alias: 'all',
       type: 'button',
       isActive: true,
     },
     {
       id: 2,
-      name: 'Отель',
-      alias: 'Отели',
+      name: 'hotel',
+      alias: 'hotel',
       type: 'button',
       isActive: false,
     },
     {
       id: 3,
-      name: 'Ресторан',
-      alias: 'Рестораны',
+      name: 'restaurant',
+      alias: 'restaurant',
       type: 'button',
       isActive: false,
     },
     {
       id: 4,
-      name: 'Развлечения',
-      alias: 'Развлечения',
+      name: 'entertainment',
+      alias: 'entertainment',
       type: 'button',
       isActive: false,
     },
     {
       id: 5,
-      name: 'Природа',
-      alias: 'Природа',
+      name: 'nature',
+      alias: 'nature',
       type: 'button',
       isActive: false,
     },
     {
       id: 6,
-      name: 'Культура',
-      alias: 'Культура',
+      name: 'culture',
+      alias: 'culture',
       type: 'button',
       isActive: false,
     },
     {
       id: 7,
-      name: 'Архитектура',
-      alias: 'Архитектура',
+      name: 'architecture',
+      alias: 'architecture',
       type: 'button',
       isActive: false,
     },
     {
       id: 8,
-      name: 'СПА и релакс',
-      alias: 'СПА и релакс',
+      name: 'spa',
+      alias: 'spa',
       type: 'button',
       isActive: false,
     },
@@ -73,11 +76,11 @@ export class App {
       id: 1,
       imageUrl: 'images/png/card-1.png',
       name: 'Aegean Hideaway',
-      category: 'Отель',
+      category: 'hotel',
       city: 'Имеровигли,',
       country: ' Греция',
       rating: 5.0,
-      priceLevel: '€€€',
+      priceLevel: 3,
       tags: [
         { tagId: 1, tag: 'Скала' },
         { tagId: 2, tag: 'Панорамный вид' },
@@ -105,11 +108,11 @@ export class App {
       id: 2,
       imageUrl: 'images/png/card-2.png',
       name: 'Aqua Vista',
-      category: 'Ресторан',
+      category: 'restaurant',
       city: 'Мале,',
       country: ' Мальдивы',
       rating: 4.9,
-      priceLevel: '€€',
+      priceLevel: 2,
       tags: [
         { tagId: 4, tag: 'Под водой' },
         { tagId: 5, tag: 'Вид на рыб' },
@@ -137,11 +140,11 @@ export class App {
       id: 3,
       imageUrl: 'images/png/card-3.png',
       name: 'Mist Springs',
-      category: 'СПА и релакс',
+      category: 'spa',
       city: 'Хаконе,',
       country: ' Япония',
       rating: 4.7,
-      priceLevel: '€€',
+      priceLevel: 2,
       tags: [
         { tagId: 6, tag: 'Лес' },
         { tagId: 7, tag: 'Горячие источники' },
@@ -154,9 +157,11 @@ export class App {
         'утреннем тумане. Природные горячие источники',
       description:
         'Уединённый термальный комплекс среди горного леса, где природные бассейны растворяются в ' +
-        'утреннем тумане. Природные горячие источники каскадом спускаются по склону, окружённому ' +
+        'утреннем тумане.\n\n' +
+        'Природные горячие источники каскадом спускаются по склону, окружённому ' +
         'густой зеленью и скалами. Здесь можно провести несколько часов в тёплой воде, наслаждаясь ' +
-        'тишиной, прохладным горным воздухом и шумом небольших водопадов. Пространство дополнено ' +
+        'тишиной, прохладным горным воздухом и шумом небольших водопадов.\n\n' +
+        'Пространство дополнено ' +
         'уютными зонами отдыха, органично вписанными в окружающий пейзаж.',
       isPublished: true,
       favorites: false,
@@ -165,11 +170,11 @@ export class App {
       id: 4,
       imageUrl: 'images/png/card-4.png',
       name: 'Skyline Cinema',
-      category: 'Развлечения',
+      category: 'entertainment',
       city: 'Дубай,',
       country: ' ОАЭ',
       rating: 4.4,
-      priceLevel: '€',
+      priceLevel: 1,
       tags: [
         { tagId: 10, tag: 'На крыше' },
         { tagId: 11, tag: 'Вид на город' },
@@ -193,11 +198,11 @@ export class App {
       id: 5,
       imageUrl: 'images/png/card-5.png',
       name: 'Echoes of Stone',
-      category: 'Культура',
+      category: 'culture',
       city: 'Матера,',
       country: ' Италия',
       rating: 4.9,
-      priceLevel: '€',
+      priceLevel: 1,
       tags: [
         { tagId: 12, tag: 'Пещеры' },
         { tagId: 13, tag: 'Иммерсивное искусство' },
@@ -221,11 +226,11 @@ export class App {
       id: 6,
       imageUrl: 'images/png/card-6.png',
       name: 'Aurora Glass Lodge',
-      category: 'Отель',
+      category: 'hotel',
       city: 'Рованиеми,',
       country: ' Финляндия',
       rating: 4.8,
-      priceLevel: '€€',
+      priceLevel: 2,
       tags: [
         { tagId: 14, tag: 'Стеклянная крыша' },
         { tagId: 15, tag: 'Северное сияние' },
@@ -250,14 +255,47 @@ export class App {
       favorites: false,
     },
   ]);
+  selectedCard = signal<Card | null>(null);
+
+  private readonly dataFavoritesStorageKey = 'favorites-places';
 
   // Количество мест в избранном
   favoritesCount = computed(() => this.cards().filter((c) => c.favorites).length);
 
-  toggleConditionCard(id: number): void {
-    this.cards.update((cards) =>
-      cards.map((c) => (c.id === id ? { ...c, isPublished: !c.isPublished } : c)),
-    );
+  constructor() {
+    // 1. Загружаем сохранённые id
+    const saveId = localStorage.getItem(this.dataFavoritesStorageKey);
+    if (saveId) {
+      try {
+        const places: FavoritesPlaces = JSON.parse(saveId);
+        const ids = new Set(places.favoritesIds || []);
+
+        // 2. Проставляем favorites на карточках
+        this.cards.update((cards) =>
+          cards.map((c) => ({
+            ...c,
+            favorites: ids.has(c.id),
+          })),
+        );
+      } catch {}
+    }
+    effect(() => {
+      const places: FavoritesPlaces = {
+        favoritesIds: this.cards()
+          .filter((c) => c.favorites)
+          .map((c) => c.id),
+      };
+      localStorage.setItem(this.dataFavoritesStorageKey, JSON.stringify(places));
+    });
+  }
+
+  openDetails(id: number) {
+    const found = this.cards().find((c) => c.id === id) || null;
+    this.selectedCard.set(found);
+  }
+
+  closeDetails(): void {
+    this.selectedCard.set(null);
   }
 
   activeCategory(id: number): void {
@@ -289,5 +327,15 @@ export class App {
     this.cards.update((cards) =>
       cards.map((c) => (c.id === id ? { ...c, favorites: !c.favorites } : c)),
     );
+    //синхронизируем с модалкой
+    const current = this.selectedCard();
+    if (current?.id === id) {
+      this.selectedCard.set({
+        ...current,
+        favorites: !current.favorites,
+      });
+    }
   }
+
+  protected readonly PlaceCard = PlaceCard;
 }

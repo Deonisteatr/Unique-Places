@@ -1,4 +1,7 @@
 import {Tag} from './tag';
+import { CardPriceLevelPipe } from './card-price-level-pipe';
+
+export type CardPriceLevel = 1 | 2 | 3 | 4;
 
 export type Card = {
   id: number;
@@ -8,7 +11,7 @@ export type Card = {
   city: string;
   country: string;
   rating: number;
-  priceLevel: string;
+  priceLevel: CardPriceLevel;
   tags?: Tag[];
   "badge": string | null,
   shortDescription: string;

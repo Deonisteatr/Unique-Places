@@ -43,23 +43,44 @@
         @for (category of buttonsCategories(); track category.id) {
           <button class="button-category" [class.button-category_active]="category.isActive"
                   (click)="activeCategory(category.id)" [type]="category.type">
-            {{ category.alias }}
+            {{ category.alias | cardCategories }}
           </button>
         }
       </section>
-      <section class="main__cards">
-
-        @for (card of filteredCards(); track card.id) {
-          <app-place-card
-            [card]="card"
-            (toggle)="toggleConditionCard($event)"
-            (addedFavorites)="toggleHeartBtn($event)"
-          />
-        }
-
-      </section>
+      @if (this.filteredCards().length > 0) {
+        <section class="main__cards">
+          @for (card of filteredCards(); track card.id) {
+            <app-place-card
+              [card]="card"
+              (addedFavorites)="toggleHeartBtn($event)"
+              (toggle)="openDetails($event)"
+            />
+          }
+        </section>
+      } @else {
+        <!--    popup      -->
+        <section class="main__nothing-found">
+          <picture class="main__nothing-found_picture">
+            <img src="images/png/nothing-found.png" alt="image">
+          </picture>
+          <h2 class="main__nothing-found_title">
+            Ничего не найдено
+          </h2>
+          <p class="main__nothing-found_text">
+            В этой категории пока нет уникальных мест
+          </p>
+        </section>
+      }
     </article>
   </section>
+  <!--  popup  -->
+  @if (selectedCard(); as detailsCard) {
+    <app-place-details
+      [card]="detailsCard"
+      (toggle)="closeDetails()"
+      (addedFavorites)="toggleHeartBtn($event)"
+    />
+  }
 </main>
 
 <footer class="footer">

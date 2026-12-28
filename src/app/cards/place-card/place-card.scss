@@ -92,7 +92,7 @@
     font-family: OnestSemiBold, sans-serif;
     font-size: 14px;
     line-height: 1.2;
-    color: #BB863F;
+    color: var(--details-color);
   }
 
   &__rating span {
@@ -119,7 +119,7 @@
   &__description_open {
     font-size: 14px;
     line-height: 1.2;
-    color: #222727;
+    color: var(--dark-color);
     margin-bottom: 16px;
   }
 

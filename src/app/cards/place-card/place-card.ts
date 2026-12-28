@@ -1,11 +1,11 @@
 import { Component, EventEmitter, input, output, OutputEmitterRef } from '@angular/core';
 import { Card } from '../card';
 import { NgClass } from '@angular/common';
+import { CardPriceLevelPipe } from '../card-price-level-pipe';
+import { CardCategoriesPipe } from '../card-categories-pipe';
 
 @Component({
-  imports: [
-    NgClass
-  ],
+  imports: [NgClass, CardPriceLevelPipe, CardCategoriesPipe],
   selector: 'app-place-card',
   styleUrl: './place-card.scss',
   templateUrl: './place-card.html',
@@ -13,10 +13,10 @@ import { NgClass } from '@angular/common';
 export class PlaceCard {
   card = input.required<Card>();
   toggleHeartBtn: OutputEmitterRef<number> = output({ alias: 'addedFavorites' });
-  toggleCondition = output<number>({ alias: 'toggle' });
+  toggleConditionCard = output<number>({ alias: 'toggle' });
 
   toggle() {
-    this.toggleCondition.emit(this.card().id);
+    this.toggleConditionCard.emit(this.card().id);
   }
 
   addedFavorites(event: Event) {
