@@ -1,21 +1,23 @@
 .place-details {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 1000;
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
   background: rgba(56, 56, 56, 0.6);
-  overflow: auto;
+  overflow-y: auto;
 
   &__container {
     position: relative;
     width: 100%;
     max-width: 636px;
+    max-height: calc(100vh - 48px);
+    margin: auto 0;
     padding: 64px 24px;
     background-color: #ffffff;
     z-index: 2000;
     border-radius: 16px;
-    overflow: hidden;
     box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
   }
 

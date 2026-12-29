@@ -4,7 +4,7 @@ import { Category } from './cards/category';
 import { PlaceCard } from './cards/place-card/place-card';
 import { FavoritesPlaces } from './favorites-places';
 import { PlaceDetails } from './cards/place-details/place-details';
-import { CardCategoriesPipe } from './cards/card-categories-pipe';
+import { CardCategoriesPipe } from './pipes/card-categories-pipe';
 import { TooltipDirective } from './shared/ui/tooltip';
 
 @Component({
@@ -265,71 +265,73 @@ export class App {
 
   constructor() {
     // 1. Загружаем сохранённые id
-    const saveId = localStorage.getItem(this.dataFavoritesStorageKey);
+    const saveId: string | null = localStorage.getItem(this.dataFavoritesStorageKey);
     if (saveId) {
       try {
         const places: FavoritesPlaces = JSON.parse(saveId);
         const ids = new Set(places.favoritesIds || []);
 
         // 2. Проставляем favorites на карточках
-        this.cards.update((cards) =>
-          cards.map((c) => ({
+        this.cards.update((cards: Card[]) =>
+          cards.map((c: Card) => ({
             ...c,
             favorites: ids.has(c.id),
           })),
         );
       } catch {}
     }
-    effect(() => {
+    effect((): void => {
       const places: FavoritesPlaces = {
         favoritesIds: this.cards()
-          .filter((c) => c.favorites)
-          .map((c) => c.id),
+          .filter((c: Card) => c.favorites)
+          .map((c: Card) => c.id),
       };
       localStorage.setItem(this.dataFavoritesStorageKey, JSON.stringify(places));
     });
   }
 
-  openDetails(id: number) {
-    const found = this.cards().find((c) => c.id === id) || null;
+  openDetails(id: number): void {
+    const found: Card | null = this.cards().find((c) => c.id === id) || null;
     this.selectedCard.set(found);
+    document.body.style.overflow = 'hidden';
   }
 
   closeDetails(): void {
     this.selectedCard.set(null);
+    document.body.style.overflow = '';
   }
 
   activeCategory(id: number): void {
-    this.buttonsCategories.update((categories) =>
-      categories.map((category) => ({
+    this.buttonsCategories.update((categories: Category[]) =>
+      categories.map((category: Category) => ({
         ...category,
         isActive: category.id === id,
       })),
     );
   }
 
-  activeCategoryName = computed(() => {
-    const active = this.buttonsCategories().find((category) => category.isActive);
+  activeCategoryName = computed((): string | null => {
+    const active: Category | undefined = this.buttonsCategories().find((category) => category.isActive);
 
     return active ? active.name : null;
   });
 
-  filteredCards = computed(() => {
-    const categoryName = this.activeCategoryName();
+  filteredCards = computed((): Card[] => {
+    const categoryName: string | null = this.activeCategoryName();
 
     if (!categoryName) {
       return this.cards(); // показать все
     }
 
-    return this.cards().filter((card) => card.category === categoryName);
+    return this.cards().filter((card: Card): boolean => card.category === categoryName);
   });
 
   toggleHeartBtn(id: number): void {
-    this.cards.update((cards) =>
-      cards.map((c) => (c.id === id ? { ...c, favorites: !c.favorites } : c)),
+    this.cards.update((cards: Card[]): Card[] =>
+      cards.map((c:Card): Card => (c.id === id ? { ...c, favorites: !c.favorites } : c)),
     );
     //синхронизируем с модалкой
-    const current = this.selectedCard();
+    const current: Card | null = this.selectedCard();
     if (current?.id === id) {
       this.selectedCard.set({
         ...current,
@@ -337,6 +339,4 @@ export class App {
       });
     }
   }
-
-  protected readonly PlaceCard = PlaceCard;
 }

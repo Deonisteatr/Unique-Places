@@ -1,8 +1,8 @@
 import { Component, input, output, OutputEmitterRef } from '@angular/core';
 import { Card } from '../card';
 import { NgClass } from '@angular/common';
-import { CardPriceLevelPipe } from '../card-price-level-pipe';
-import { CardCategoriesPipe } from '../card-categories-pipe';
+import { CardPriceLevelPipe } from '../../pipes/card-price-level-pipe';
+import { CardCategoriesPipe } from '../../pipes/card-categories-pipe';
 import { TooltipDirective } from '../../shared/ui/tooltip';
 
 @Component({
@@ -14,13 +14,13 @@ import { TooltipDirective } from '../../shared/ui/tooltip';
 export class PlaceDetails {
   card = input.required<Card>();
   toggleHeartBtn: OutputEmitterRef<number> = output({ alias: 'addedFavorites' });
-  toggleConditionCard = output<number>({ alias: 'toggle' });
+  toggleConditionCard: OutputEmitterRef<number> = output<number>({ alias: 'toggle' });
 
-  toggle() {
+  toggle(): void {
     this.toggleConditionCard.emit(this.card().id);
   }
 
-  addedFavorites(event: Event) {
+  addedFavorites(event: Event): void {
     event.stopPropagation();
     this.toggleHeartBtn.emit(this.card().id);
   }

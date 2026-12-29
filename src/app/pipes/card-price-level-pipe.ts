@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { CardPriceLevel } from './card';
+import { CardPriceLevel } from '../cards/card';
 
 @Pipe({
   name: 'cardPriceLevel',

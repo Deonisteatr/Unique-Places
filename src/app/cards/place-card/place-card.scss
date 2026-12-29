@@ -89,6 +89,12 @@
     margin: 12px 0;
   }
 
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   &__ratings span {
     font-family: OnestSemiBold, sans-serif;
     font-size: 14px;
